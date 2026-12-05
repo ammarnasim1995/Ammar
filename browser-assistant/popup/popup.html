@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Approval-first agent</p>
+        <h1>Browser Assistant</h1>
+      </div>
+      <span id="status" class="status">Ready</span>
+    </header>
+
+    <section>
+      <label for="task">What should I help with?</label>
+      <textarea id="task" rows="4" placeholder="Summarize this page and draft a reply…"></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="analyze" class="primary">Analyze this page</button>
+      <button id="copyContext">Copy page context</button>
+    </section>
+
+    <section>
+      <label for="answer">Draft / result</label>
+      <textarea id="answer" rows="8" placeholder="The assistant’s result appears here." readonly></textarea>
+    </section>
+
+    <details>
+      <summary>Actions (always require confirmation)</summary>
+      <label for="url">Open URL</label>
+      <div class="inline">
+        <input id="url" type="url" placeholder="https://example.com">
+        <button id="openUrl">Open</button>
+      </div>
+
+      <label for="selector">Element selector</label>
+      <input id="selector" type="text" placeholder="#submit-button">
+      <button id="clickElement">Preview & click</button>
+
+      <label for="fieldJson">Fill fields JSON</label>
+      <textarea id="fieldJson" rows="4" placeholder='[{"selector":"#name","value":"Ammar"}]'></textarea>
+      <button id="fillFields">Fill fields</button>
+    </details>
+
+    <p id="notice" class="notice" aria-live="polite"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
