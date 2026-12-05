@@ -12,8 +12,8 @@ async function getPageContext() {
     func: () => {
       const body = document.body?.innerText || "";
       const fields = [...document.querySelectorAll("input, textarea, select")].slice(0, 40).map((el) => ({
-        tag: el.tagName.toLower
-        , type: el.getAttribute("type") || "",
+        tag: el.tagName.toLowerCase(),
+        type: el.getAttribute("type") || "",
         name: el.getAttribute("name") || "",
         id: el.id || "",
         placeholder: el.getAttribute("placeholder") || "",
@@ -84,8 +84,9 @@ document.querySelector("#fillFields").addEventListener("click", async () => {
   let fields;
   try {
     fields = JSON.parse(document.querySelector("#fieldJson").value);
+    if (!Array.isArray(fields)) throw new Error("Expected a JSON array.");
   } catch {
-    return setNotice("Field JSON is invalid.");
+    return setNotice("Field JSON must be a valid array.");
   }
   if (!await confirmAction(`Fill ${fields.length} field(s) on this page`)) return;
   chrome.runtime.sendMessage({ type: "EXECUTE_ACTION", action: "fillFields", payload: { fields } }, (response) => {
