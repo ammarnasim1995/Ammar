@@ -1,0 +1,30 @@
+{
+  "name": "reply-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ReplyPilot AI: personal + business messaging assistant (personal mode uses a simulated inbox).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "server": "vite-node server/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.0.0"
+  }
+}

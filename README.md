@@ -18,3 +18,7 @@ View your app in AI Studio: https://ai.studio/apps/drive/1dZowrif6stAIw_zQfT-5xZ
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## ReplyPilot AI
+
+The personal + business messaging assistant lives in [`reply-pilot/`](reply-pilot/README.md). It is a separate app with its own `package.json`; the clinic app above is unchanged.
